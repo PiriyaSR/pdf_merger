@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Privacy lock: the browser blocks this page from sending data anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src data: blob:; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PDF Merger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PDF Merger</h1>
+  <span class="badge">🔒 Files stay on this device</span>
+</header>
+
+<main>
+  <aside>
+    <label id="drop" tabindex="0">
+      <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
+      <strong>Add PDFs or images</strong>
+      <span>Click, or drop files here (PDF, JPG, PNG)</span>
+    </label>
+
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="Arrange by">
+        <button id="tabFiles" class="active" type="button">Files</button>
+        <button id="tabPages" type="button">Pages</button>
+      </div>
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="clear" type="button" disabled>Clear all</button>
+    </div>
+
+    <p id="hint" class="hint"></p>
+    <ul id="list"></ul>
+
+    <details>
+      <summary>Page numbers and watermark</summary>
+      <label class="row"><input id="numbers" type="checkbox"> Add page numbers</label>
+      <label class="row">Position
+        <select id="numPos">
+          <option value="center">Bottom centre</option>
+          <option value="right">Bottom right</option>
+          <option value="left">Bottom left</option>
+        </select>
+      </label>
+      <label class="row">Start at <input id="numStart" type="number" value="1" min="0" step="1"></label>
+      <label class="row">Watermark <input id="watermark" type="text" maxlength="60" placeholder="e.g. DRAFT"></label>
+      <label class="row">Strength <input id="opacity" type="range" min="5" max="60" value="18"></label>
+    </details>
+  </aside>
+
+  <section>
+    <div class="downloadbar">
+      <input id="outName" type="text" value="merged" aria-label="Output file name">
+      <span>.pdf</span>
+      <button id="download" class="primary" type="button" disabled>Download PDF</button>
+      <span id="status" role="status"></span>
+    </div>
+    <div id="preview"></div>
+  </section>
+</main>
+
+<div id="toast" role="alert" hidden></div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
